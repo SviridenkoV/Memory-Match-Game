@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Найди пару | Memory Match Game</title>
+    <link href="./dist/output.css" rel="stylesheet">
+    
+    <style>
+        @keyframes flip {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        .card-flip {
+            animation: flip 0.2s ease-in-out;
+        }
+        @keyframes bounce-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+        }
+        .match-glow {
+            animation: bounce-glow 0.5s ease-out;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .card-back {
+            background: repeating-linear-gradient(
+                45deg,
+                #4a5568,
+                #4a5568 10px,
+                #2d3748 10px,
+                #2d3748 20px
+            );
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .aspect-square {
+            aspect-ratio: 1 / 1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-white mb-2 drop-shadow-lg">🎮 Найди пару</h1>
+            <p class="text-white text-opacity-90 text-lg">Найди все одинаковые плитки</p>
+        </div>
+
+        <div class="bg-white bg-opacity-20 backdrop-blur-md rounded-2xl p-4 mb-6 shadow-xl">
+            <div class="flex justify-between items-center flex-wrap gap-4">
+                <div class="flex items-center gap-6">
+                    <div class="text-white">
+                        <div class="text-sm opacity-80">Раундов</div>
+                        <div class="text-3xl font-bold" id="moves">0</div>
+                    </div>
+                    <div class="text-white">
+                        <div class="text-sm opacity-80">Найдено пар</div>
+                        <div class="text-3xl font-bold" id="matchesFound">0</div>
+                    </div>
+                </div>
+                <button id="resetBtn" class="bg-white text-purple-600 px-6 py-2 rounded-full font-bold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center gap-2">
+                    <span>🔄</span> Новая игра
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-3xl p-6 shadow-2xl">
+            <div id="gameBoard" class="grid grid-cols-4 gap-3 md:gap-4 aspect-square">
+            </div>
+        </div>
+
+        <div id="victoryMessage" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden transition-all duration-300">
+            <div class="bg-white rounded-3xl p-8 text-center max-w-md mx-4 transform scale-95">
+                <img src="src/img/victory.png" alt="Победа!" class="w-24 h-24 mx-auto mb-4">
+                <h2 class="text-3xl font-bold text-purple-600 mb-2">Поздравляем!</h2>
+                <p class="text-gray-600 mb-4">Вы нашли все пары!</p>
+                <div class="text-lg mb-6">
+                    <p class="text-gray-700">Количество раундов: <span id="finalMoves" class="font-bold text-purple-600"></span></p>
+                </div>
+                <button id="playAgainBtn" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full font-bold hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+                    🎮 Играть снова
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/game.js"></script>
+</body>
+</html>
